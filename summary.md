@@ -1,5 +1,10 @@
 # LandingPage101 Change Summary
 
+## 2026-12-28 - Show OmniDue landing page at the site root
+
+- Replaced the default Next.js starter at `/` with the OmniDue landing page, using the same metadata and structured data as `/od/home`. `/od/home` is unchanged.
+- Verification: `npm run lint` and `npm run build` passed; `http://localhost:3003/` and `/od/home` both return HTTP 200 and `/` contains the OmniDue headline.
+
 ## 2026-12-27 - Align OmniDue hero, mockup and signup with the brief
 
 - Hero copy now uses the brief's eyebrow, headline, description and supporting line. Header and hero CTAs open the same signup form.
