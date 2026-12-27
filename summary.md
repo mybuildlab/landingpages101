@@ -1,0 +1,107 @@
+# LandingPage101 Change Summary
+
+## 2026-12-27 - Align OmniDue hero, mockup and signup with the brief
+
+- Hero copy now uses the brief's eyebrow, headline, description and supporting line. Header and hero CTAs open the same signup form.
+- Brand wordmark is "OmniDue" in the header, footer and product mockup, with teal logo icon and orange "Due".
+- Replaced the dashboard image with a simpler, larger-text version: three amount tiles (USD 15,200 open, USD 13,040 overdue, USD 2,160 due soon) and an invoice list with text status labels. Removed the chart and unconfirmed panels (email opens, disputes).
+- Full name is now optional on every signup form; email remains required.
+- Section heading and step copy updated to the brief.
+- Early access offer not added: the one-year-free offer was not confirmed.
+- Verification: `npm run lint` and `npm run build` passed; no horizontal scrolling at 390px or 1440px; `/od/home` returned HTTP 200.
+
+## 2026-12-27 - Use QuickBooks-style green for OmniDue landing page
+
+- Replaced the teal primary with a QuickBooks-style green (`#2CA01C`, darker `#1E7B12` for gradients and hover) across buttons, logo mark, headline accent, eyebrow, benefit numbers, focus rings and the signup accents. Coral accents are unchanged.
+- Verification: `npm run lint` and `npm run build` passed; `/od/home` returned HTTP 200 and the hero was checked in a headless browser screenshot.
+
+## 2026-12-27 - Apply green and coral theme to OmniDue landing page
+
+- Switched the page palette to a teal-green primary (buttons, logo mark, headline accent, eyebrow, benefit numbers, early-access band) with a coral secondary accent (wordmark, step connectors, overdue figures) and a warm off-white background, following the reference card.
+- Updated hero shadows, grid lines, input focus rings and popup accents to match. Layout, copy and signup behaviour are unchanged.
+- Verification: `npm run lint` and `npm run build` passed; `/od/home` returned HTTP 200 and the hero was checked in a headless browser screenshot.
+
+## 2026-12-27 - Clarify OmniDue positioning and mobile preview
+
+- Broadened the hero copy from Excel to spreadsheets, removed absolute outcome wording, and clarified that customers add invoice details rather than implying spreadsheet import.
+- Clarified signup helper copy to match the required name and email fields.
+- Kept the dashboard image for larger screens, simplified its lower sample panels to invoice and balance details, and added a more legible invoice card for narrow screens.
+- Verification: `npm run lint` and `npm run build` passed; `/od/home` returned HTTP 200 with the updated copy.
+
+## 2026-12-27 - World-class visual redesign of OmniDue landing page
+
+- Restyled `/od/home` with an editorial, high-contrast look: sticky glass header, warm gradient hero with a subtle grid, gradient headline accent, larger invoice visual with readable type, elevated benefit cards, numbered how-it-works cards with connectors, and a dark early-access band with the signup card.
+- Kept all visitor copy, the logo, orange brand color, the `/od/api/demo` signup flow, UTM capture, honeypot, and confirmation feedback unchanged. Sign-in page styles that share `od.css` are preserved.
+- Light markup changes only: section wrappers for full-bleed backgrounds, no new copy, no new dependencies.
+- Verification: `npm run lint` and `npm run build` passed. Screenshots checked at desktop and 492px widths; no horizontal overflow at either.
+
+## 2026-12-27 - Refine OmniDue early access page
+
+- Updated the hero, benefits, and calls to action to the supplied small-team receivables copy; added a three-step “How it works” section.
+- Kept the OmniDue logo, orange styling, and side-by-side invoice mockup. Labeled the mockup currency as USD and aligned the three invoice amounts with the displayed total.
+- Reduced early access signup to a required email only, retained attribution and success/error feedback, and updated server validation. Added migration `002_allow_email_only_early_access.sql` to allow the existing lead table’s other fields to be empty.
+- Verification: `npm run lint` and `npm run build` passed.
+
+## 2026-12-27 - Simplify OmniDue early access landing page
+
+- Replaced the multi-section marketing page and oversized dashboard mockup with a short product explanation, a compact invoice follow-up visual, three benefit statements, and a focused early access signup.
+- Applied a warm orange visual theme and updated page metadata to match the simpler message.
+- Kept the existing lead API and attribution capture; the signup asks only for name, work email, company, and team size.
+- Verification: `npm run lint` and `npm run build` passed; `/od/home` returned HTTP 200 with the updated headline.
+
+This file tracks application changes and useful verification results. New entries should be added at the top, with the date, what changed, and any relevant verification.
+
+## 2026-11-27 - Clarify hero goal
+
+- Rewrote the hero headline and supporting copy to make OmniDue's goal explicit: help teams move overdue invoices toward payment by organizing reminders, assigned follow-ups, payment reports, and disputes.
+- Updated the dashboard preview labels to emphasize collections work.
+- Verification: lint and production build passed; restarted the local production server and confirmed `/od/home` returns HTTP 200 with the updated headline.
+
+## 2026-11-27 - Simplify landing page to four sections
+
+- Reviewed [EasyInvoice](https://easyinvoice.com/) as a reference for its direct hero message, product visual, focused feature content, and clear calls to action.
+- Reduced OmniDue to four main page sections: hero, collection workflow, product capabilities, and a combined FAQ / early-access demo area.
+- Kept the dashboard visual and PostgreSQL-backed contact form while preserving the no-direct-accounting-integrations and human-review disclosures.
+- Verification: `npm run lint` and `npm run build` both passed.
+
+## 2026-11-27 - Demo form confirmation popup
+
+- Added an accessible HTML confirmation popup that appears after the early-access demo request is successfully saved.
+- Added close-button, backdrop-click, Escape-key dismissal, and focus return to the submit button. Failed submissions continue to show the inline error.
+- Verification: `npm run lint` and `npm run build` both passed.
+
+## 2026-11-27 - Move landing page to `/od/home`
+
+- Moved the OmniDue landing page, content, and styles into `src/app/od/home/`, which maps to `/od/home`.
+- Kept `/od` as a redirect to `/od/home` for existing links.
+- Updated the demo lead source path and the sign-in page's home links to `/od/home`.
+- Verification: `npm run lint` and `npm run build` both passed.
+
+## 2026-11-26 - OmniDue landing page redesign
+
+- Reworked `/od` to match the updated OmniDue brief and visual direction: navy typography, warm off-white sections, teal accents, restrained status colors, and a more compact page focused on collections operations.
+- Updated visitor-facing branding and metadata from OmniDew to OmniDue.
+- Replaced the previous long marketing layout with the invoice-to-outcome workflow, current capabilities, customer collaboration, collection ownership, receivables reporting, and a concise FAQ.
+- Clarified that direct accounting integrations are not currently available, including QuickBooks. Clarified that Agents do not autonomously collect or post payments and that payment submissions can require human review.
+- Kept the contact form and its PostgreSQL-backed `/od/api/demo` submission. Updated the primary CTA and form copy to request an early-access demo.
+- Verification: `npm run lint` and `npm run build` both passed.
+
+## 2026-11-26 — OmniDew landing page
+
+- Added the OmniDew marketing site under `src/app/od/`, with the landing page at `/od` and an honest sign-in availability page at `/od/sign-in`.
+- Added responsive sections for the product overview, receivables workflow, concept dashboard and product tabs, planned AI agents, benefits, planned integrations, pricing inquiry, FAQ, and demo request. Illustrative figures, planned capabilities, and unconfirmed pricing are labeled to avoid presenting them as live product claims.
+- Added SEO metadata and SoftwareApplication structured data for the OmniDew route.
+- Added the demo request form and `/od/api/demo` handler with server-side validation, parameterized database writes, honeypot and same-origin checks, and per-process rate limiting. Demo leads store contact details, selected accounting software, source path and permitted UTM fields.
+- Added the `pg` dependency and centralized pool, service, repository, and SQL migration under `src/app/od/`.
+- Applied the migration to the configured PostgreSQL database. The `od_demo_leads` table and its indexes are ready; no lead/test records were inserted.
+- Verification: `npm run lint` and `npm run build` both passed.
+
+## 2026-11-26
+
+- **Project baseline:** Git history contains the Create Next App initial commit. The current home page is still the default Next.js starter screen; no subsequent application feature changes are recorded in Git.
+- **Database connectivity check:** Read the connection settings from `.env.local` without displaying secrets. The PostgreSQL host accepted a connection, and an authenticated `SELECT 1` succeeded. This was a diagnostic check only; no application files or database data were changed.
+- **Change log added:** Created this file to record future LandingPage101 application changes.
+
+## Existing working-tree note
+
+- `AGENTS.md` already had uncommitted changes when this summary was created. Those instructions were left untouched and are not counted as an application feature change.

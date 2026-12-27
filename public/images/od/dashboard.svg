@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="od-dash-title od-dash-desc" font-family="Geist, Arial, sans-serif">
+  <title id="od-dash-title">OmniDue dashboard</title>
+  <desc id="od-dash-desc">Sample invoice overview: USD 15,200 open, USD 13,040 overdue, USD 2,160 due soon, and three customer invoices with status labels.</desc>
+
+  <rect width="1120" height="760" rx="28" fill="#faf8f4"/>
+  <rect x="24" y="24" width="1072" height="712" rx="20" fill="#ffffff" stroke="#e6e4de"/>
+
+  <!-- Logo, matching the page header -->
+  <rect x="56" y="54" width="34" height="34" rx="11" fill="#3b8f7f"/>
+  <text x="73" y="78" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">o</text>
+  <text x="102" y="79" font-size="24" font-weight="700" fill="#1d1d1b">Omni<tspan fill="#e9896a">Due</tspan></text>
+  <line x1="24" y1="112" x2="1096" y2="112" stroke="#efece6"/>
+
+  <!-- Heading -->
+  <text x="56" y="166" font-size="40" font-weight="700" fill="#1d1d1b">Open invoices</text>
+  <text x="56" y="204" font-size="22" fill="#5f655f">Balances and due dates at a glance.</text>
+
+  <!-- Summary tiles -->
+  <rect x="56" y="236" width="328" height="150" rx="18" fill="#fbf9f5" stroke="#ece6dc"/>
+  <text x="84" y="284" font-size="20" fill="#5f655f">Open balance</text>
+  <text x="84" y="352" font-size="40" font-weight="700" fill="#1d1d1b">USD 15,200</text>
+
+  <rect x="396" y="236" width="328" height="150" rx="18" fill="#fbf9f5" stroke="#ece6dc"/>
+  <text x="424" y="284" font-size="20" fill="#5f655f">Overdue</text>
+  <text x="424" y="352" font-size="40" font-weight="700" fill="#b5481f">USD 13,040</text>
+
+  <rect x="736" y="236" width="328" height="150" rx="18" fill="#fbf9f5" stroke="#ece6dc"/>
+  <text x="764" y="284" font-size="20" fill="#5f655f">Due soon</text>
+  <text x="764" y="352" font-size="40" font-weight="700" fill="#1d1d1b">USD 2,160</text>
+
+  <!-- Invoice list -->
+  <rect x="56" y="414" width="1008" height="310" rx="18" fill="#ffffff" stroke="#ece6dc"/>
+  <text x="90" y="458" font-size="18" font-weight="700" fill="#5f655f">Customer</text>
+  <text x="420" y="458" font-size="18" font-weight="700" fill="#5f655f">Invoice</text>
+  <text x="640" y="458" font-size="18" font-weight="700" fill="#5f655f">Status</text>
+  <text x="1032" y="458" text-anchor="end" font-size="18" font-weight="700" fill="#5f655f">Amount</text>
+  <line x1="56" y1="478" x2="1064" y2="478" stroke="#efece6"/>
+
+  <circle cx="106" cy="522" r="22" fill="#e9f4f1"/>
+  <text x="106" y="529" text-anchor="middle" font-size="20" font-weight="700" fill="#2f7d6e">N</text>
+  <text x="142" y="530" font-size="24" font-weight="600" fill="#1d1d1b">Northstar Studio</text>
+  <text x="420" y="530" font-size="22" fill="#5f655f">INV-2048</text>
+  <rect x="640" y="500" width="176" height="42" rx="21" fill="#fbe3dc"/>
+  <text x="728" y="527" text-anchor="middle" font-size="20" font-weight="600" fill="#9b2e22">Overdue</text>
+  <text x="1032" y="530" text-anchor="end" font-size="26" font-weight="700" fill="#1d1d1b">USD 8,240</text>
+  <line x1="56" y1="562" x2="1064" y2="562" stroke="#f3f0ea"/>
+
+  <circle cx="106" cy="606" r="22" fill="#e9f4f1"/>
+  <text x="106" y="613" text-anchor="middle" font-size="20" font-weight="700" fill="#2f7d6e">F</text>
+  <text x="142" y="614" font-size="24" font-weight="600" fill="#1d1d1b">Fieldwork Co.</text>
+  <text x="420" y="614" font-size="22" fill="#5f655f">INV-2041</text>
+  <rect x="640" y="584" width="176" height="42" rx="21" fill="#fbe3dc"/>
+  <text x="728" y="611" text-anchor="middle" font-size="20" font-weight="600" fill="#9b2e22">Overdue</text>
+  <text x="1032" y="614" text-anchor="end" font-size="26" font-weight="700" fill="#1d1d1b">USD 4,800</text>
+  <line x1="56" y1="646" x2="1064" y2="646" stroke="#f3f0ea"/>
+
+  <circle cx="106" cy="690" r="22" fill="#e9f4f1"/>
+  <text x="106" y="697" text-anchor="middle" font-size="20" font-weight="700" fill="#2f7d6e">P</text>
+  <text x="142" y="698" font-size="24" font-weight="600" fill="#1d1d1b">Pine &amp; Paper</text>
+  <text x="420" y="698" font-size="22" fill="#5f655f">INV-2033</text>
+  <rect x="640" y="668" width="176" height="42" rx="21" fill="#fdeee8"/>
+  <text x="728" y="695" text-anchor="middle" font-size="20" font-weight="600" fill="#9a4420">Due soon</text>
+  <text x="1032" y="698" text-anchor="end" font-size="26" font-weight="700" fill="#1d1d1b">USD 2,160</text>
+</svg>
