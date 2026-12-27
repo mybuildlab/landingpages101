@@ -1,5 +1,10 @@
 # LandingPage101 Change Summary
 
+## 2026-12-28 - Add OmniDue orange O favicon
+
+- Added an SVG favicon using the OmniDue orange mark on the cream brand background and removed the default Next.js favicon so the new icon is used in browser tabs.
+- Verification: `npm run lint` and `npm run build` passed; root page and `/icon.svg` both returned HTTP 200, and the page advertises the SVG icon.
+
 ## 2026-12-28 - Prevent false signup success and reload DB config
 
 - Found the port 3003 production server had started before `.env.local` was updated; restarted it after rebuilding so it uses the current database configuration.
