@@ -1,5 +1,10 @@
 # LandingPage101 Change Summary
 
+## 2026-12-28 - Add Google Tag Manager container
+
+- Configured `GTM-KZXP8GDR` through `NEXT_PUBLIC_GTM_ID` in `.env.local` and added the standard GTM bootstrap plus noscript fallback to the root layout with Next.js `Script` using `afterInteractive`.
+- Verification: `npm run lint` and `npm run build` passed; the root page returns HTTP 200 and includes the configured GTM bootstrap and noscript URL.
+
 ## 2026-12-28 - Add OmniDue orange O favicon
 
 - Added an SVG favicon using the OmniDue orange mark on the cream brand background and removed the default Next.js favicon so the new icon is used in browser tabs.
