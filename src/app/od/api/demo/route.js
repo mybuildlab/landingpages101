@@ -60,7 +60,7 @@ export async function POST(request) {
   }
   if (typeof input.leave_blank_hp === "string" && input.leave_blank_hp.trim()) {
     console.warn("OmniDue demo request skipped by honeypot field");
-    return json({ success: true, message: "Demo request received." });
+    return json({ success: false, message: "Please try submitting your request again." }, 400);
   }
 
   try {

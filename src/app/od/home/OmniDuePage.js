@@ -71,7 +71,7 @@ function SignupForm({ idPrefix = "early-access", onDone }) {
           <input id={`${idPrefix}-email`} name="workEmail" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
         </div>
       </div>
-      <label className="form-trap" aria-hidden="true" tabIndex="-1">Leave this empty<input name="leave_blank_hp" tabIndex="-1" autoComplete="off" /></label>
+      <label className="form-trap" aria-hidden="true" tabIndex="-1">Leave this empty<input type="hidden" name="leave_blank_hp" tabIndex="-1" autoComplete="off" /></label>
       <button className="button signup-submit" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Joining…" : "Join early access"}<span aria-hidden="true">→</span>
       </button>

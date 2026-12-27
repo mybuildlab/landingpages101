@@ -1,5 +1,11 @@
 # LandingPage101 Change Summary
 
+## 2026-12-28 - Prevent false signup success and reload DB config
+
+- Found the port 3003 production server had started before `.env.local` was updated; restarted it after rebuilding so it uses the current database configuration.
+- Changed the honeypot path to return an error instead of a success response without inserting a lead, and made its input a hidden field to reduce browser autofill interference.
+- Verification: `npm run lint` and `npm run build` passed. A honeypot request returned HTTP 400 with `success: false`; a read-only lead count confirmed the check inserted no row.
+
 ## 2026-12-28 - Show OmniDue landing page at the site root
 
 - Replaced the default Next.js starter at `/` with the OmniDue landing page, using the same metadata and structured data as `/od/home`. `/od/home` is unchanged.
