@@ -134,9 +134,9 @@ function SignupDialog({ open, onClose }) {
 }
 
 const benefits = [
-  ["Replace the tracking sheet", "See open invoices, balances, and due dates in one list instead of scattered tabs and files."],
-  ["Know who to follow up with", "See overdue invoices and each customer’s next follow-up at a glance."],
-  ["Keep payments with invoices", "Record payment updates alongside their invoices, making balances easier to review."],
+  ["Track partial payments", "Record part-payments against each invoice so the remaining balance stays accurate."],
+  ["See the next follow-up", "See which customer needs a follow-up next, alongside their open balance."],
+  ["One list, not scattered files", "Open invoices, due dates, and payment updates together, instead of across tabs and email."],
 ];
 
 const steps = [
@@ -164,9 +164,9 @@ export default function OmniDuePage() {
       <section className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow"><i className="eyebrow-dot" /> RECEIVABLES FOLLOW-UP FOR SMALL TEAMS</span>
-            <h1>Know what’s unpaid.<br /><span>Keep every follow-up moving.</span></h1>
-            <p className="hero-lede">OmniDue gives small businesses one clear place to track open invoices, record payments, and see which customers need a follow-up—without juggling spreadsheets and email.</p>
+            <span className="eyebrow"><i className="eyebrow-dot" /> FOR SMALL AGENCIES TRACKING INVOICES IN EXCEL</span>
+            <h1>Know what’s overdue.<br /><span>Know who to follow up with next.</span></h1>
+            <p className="hero-lede">Keep open client invoices, payment updates, and follow-ups in one clear view—without a complicated accounting setup.</p>
             <button className="button hero-cta" type="button" onClick={() => setDialogOpen(true)}>Join early access <span aria-hidden="true">→</span></button>
             <p className="hero-note">Built for small businesses and agencies managing invoices in spreadsheets and email.</p>
           </div>

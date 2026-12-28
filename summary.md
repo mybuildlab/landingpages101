@@ -1,5 +1,17 @@
 # LandingPage101 Change Summary
 
+## 2026-12-28 - Remove FAQ section from OmniDue landing page
+
+- Removed the FAQ section, its question list and its styles. The hero and feature-card changes from the previous entry remain.
+- Verification: `npm run lint` and `npm run build` passed; the root page returns HTTP 200 and no longer contains the FAQ.
+
+## 2026-12-28 - Tighten OmniDue hero, feature cards, and add FAQ
+
+- Hero now targets small agencies tracking invoices in Excel, with the headline "Know what’s overdue. Know who to follow up with next." The button keeps "Join early access →"; the "pilot" wording was not used because it is not confirmed.
+- Replaced the three feature cards with concrete supported capabilities: partial payments, next follow-up, and one list instead of scattered files.
+- Added a three-question FAQ (accounting software, how early access works, what happens to submitted details) using native `<details>` elements. Answers only describe existing behaviour: no integrations, automatic reminders, or payment collection are claimed.
+- Verification: `npm run lint` and `npm run build` passed; the root page returns HTTP 200 and contains the new headline and FAQ.
+
 ## 2026-12-28 - Add Google Tag Manager container
 
 - Configured `GTM-KZXP8GDR` through `NEXT_PUBLIC_GTM_ID` in `.env.local` and added the standard GTM bootstrap plus noscript fallback to the root layout with Next.js `Script` using `afterInteractive`.
