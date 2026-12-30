@@ -1,18 +1,9 @@
 import OmniDuePage from "./od/home/OmniDuePage";
+import { siteMetadata } from "./od/home/content";
+import { homeMetadata } from "./od/home/metadata";
 import "./od/home/od.css";
 
-export const metadata = {
-  title: "OmniDue | Receivables follow-up for small teams",
-  description:
-    "Track open invoices, record payments, and keep customer follow-ups moving in one clear place. Join the OmniDue early access list.",
-  openGraph: {
-    title: "OmniDue | Receivables follow-up for small teams",
-    description:
-      "A simple way for small teams to manage receivables. Join early access.",
-    siteName: "OmniDue",
-    type: "website",
-  },
-};
+export const metadata = homeMetadata;
 
 export default function Home() {
   const structuredData = {
@@ -21,8 +12,7 @@ export default function Home() {
     name: "OmniDue",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    description:
-      "A B2B accounts receivable workspace for invoice follow-ups and customer updates.",
+    description: siteMetadata.description,
   };
 
   return (

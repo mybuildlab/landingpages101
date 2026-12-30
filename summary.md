@@ -1,5 +1,23 @@
 # LandingPage101 Change Summary
 
+## 2026-12-30 - Keep only name and email in the OmniDue review form
+
+- Removed the optional "Agency website" and "How many unpaid invoices" fields from the form in `OmniDuePage.js`, and their options from `content.js`.
+- `demo-lead.service.js` and `demo-lead.repository.js` no longer read or write `agency_website` or `unpaid_invoice_range`, so the form does not need migration `003_agency_review_requests.sql`. That migration is not applied and is no longer needed for this form.
+- Removed the two fields from the privacy page's list of collected data.
+- Verification: `npm run lint` and `npm run build` passed; `/` returns HTTP 200 and has no `agencyWebsite` or unpaid-invoice field; a POST with an empty email returns HTTP 400 "Please provide a valid email address." (no row written). A real test submission has not been made.
+
+## 2026-12-30 - Remove FAQ section from OmniDue landing page (again)
+
+- Removed the FAQ section from `OmniDuePage.js`, its content (`faqSection`, `faqs`) from `content.js`, its styles from `od.css`, and the "FAQ" link from the header navigation.
+- Verification: `npm run lint` and `npm run build` passed; `/` returns HTTP 200 and the HTML no longer contains "faq".
+
+## 2026-12-30 - Hide unconfirmed OmniDue contact and founder values
+
+- Cleared the placeholder values in `SITE_SETTINGS` in `src/app/od/home/content.js` (booking URL, contact email, business address, LinkedIn URL, founder name, photo). Empty values hide the matching link, section or line, so no example.com or dummy value is published.
+- Verification: `npm run lint` and `npm run build` passed; `/` and `/privacy` return HTTP 200; the page has no placeholder text and the founder section is hidden; layout at 375, 768 and 1440 px has no horizontal overflow.
+- Not yet done: migration `003_agency_review_requests.sql` is not applied, so the review form will return 503 until it is applied.
+
 ## 2026-12-28 - Remove FAQ section from OmniDue landing page
 
 - Removed the FAQ section, its question list and its styles. The hero and feature-card changes from the previous entry remain.
