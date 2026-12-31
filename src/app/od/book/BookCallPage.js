@@ -256,17 +256,24 @@ export default function BookCallPage() {
                       const pressed = selectedSlot === slot.start;
                       return (
                         <li key={slot.start}>
-                          <button
-                            type="button"
-                            className="book-time"
-                            aria-pressed={pressed}
-                            onClick={() => {
-                              setSelectedSlot(slot.start);
-                              setMessage("");
-                            }}
-                          >
-                            {timeLabel(slot.start, zone)}
-                          </button>
+                          {slot.available ? (
+                            <button
+                              type="button"
+                              className="book-time"
+                              aria-pressed={pressed}
+                              onClick={() => {
+                                setSelectedSlot(slot.start);
+                                setMessage("");
+                              }}
+                            >
+                              {timeLabel(slot.start, zone)}
+                            </button>
+                          ) : (
+                            <button type="button" className="book-time book-time--unavailable" disabled>
+                              <span>{timeLabel(slot.start, zone)}</span>
+                              <span className="book-time-note">Not available</span>
+                            </button>
+                          )}
                         </li>
                       );
                     })}

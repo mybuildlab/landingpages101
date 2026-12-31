@@ -1,5 +1,10 @@
 # LandingPage101 Change Summary
 
+## 2026-12-31 - Show booked call slots as "Not available"
+
+- The slots API now returns every slot with an `available` flag, instead of hiding booked ones. The booking page shows booked slots as disabled buttons labelled "Not available".
+- Verification: `npm run lint` and `npm run build` passed. A temporary booking was inserted for one slot; the API listed it with `available: false`; the row was then deleted and the slot returned to `available: true`. One existing booking (31 Dec 2026, 21:50 UTC) was left untouched.
+
 ## 2026-12-31 - Add a sum check to the admin sign-in
 
 - The admin sign-in now shows a simple sum question (for example "What is 7 + 12?"). Login is refused until the answer is correct, and the password is only checked after the answer passes.

@@ -159,12 +159,11 @@ export async function getAvailableSlots(now = new Date()) {
 
   return {
     ...publicInfo,
-    slots: candidates
-      .filter((slot) => !booked.has(slot.start))
-      .map((slot) => ({
-        start: new Date(slot.start).toISOString(),
-        end: new Date(slot.end).toISOString(),
-      })),
+    slots: candidates.map((slot) => ({
+      start: new Date(slot.start).toISOString(),
+      end: new Date(slot.end).toISOString(),
+      available: !booked.has(slot.start),
+    })),
   };
 }
 

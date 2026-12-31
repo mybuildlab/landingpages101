@@ -330,3 +330,8 @@ section[id] { scroll-margin-top: 84px; }
 .admin-captcha-row > input:disabled { background: #f5f2ee; }
 .admin-captcha-refresh { flex: 0 0 auto; min-height: 54px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .admin-captcha-refresh:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+
+/* Booked slots shown as not available */
+.book-time--unavailable { display: grid; gap: 2px; justify-items: center; padding: 6px 8px; color: var(--faint); background: #f5f2ee; border-color: #ebe4dc; cursor: not-allowed; }
+.book-time--unavailable:hover { border-color: #ebe4dc; }
+.book-time-note { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-decoration: line-through; }
