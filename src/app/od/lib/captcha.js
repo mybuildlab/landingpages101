@@ -7,7 +7,7 @@ const TTL_MS = 5 * 60 * 1000;
 const usedTokens = new Map(); // token -> expiry time (ms), kept in memory
 
 function readSecret() {
-  const secret = process.env.OD_ADMIN_SESSION_SECRET || "";
+  const secret = process.env.od_admin_session_secret || "";
   return secret.length >= 32 ? secret : null;
 }
 

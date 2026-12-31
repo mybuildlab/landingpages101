@@ -6,9 +6,9 @@ const SESSION_MESSAGE = "od-admin-session";
 
 // Fails closed: if any admin setting is missing, nobody can sign in.
 function readAdminSettings() {
-  const username = process.env.OD_ADMIN_USERNAME || "";
-  const password = process.env.OD_ADMIN_PASSWORD || "";
-  const secret = process.env.OD_ADMIN_SESSION_SECRET || "";
+  const username = process.env.od_admin_username || "";
+  const password = process.env.od_admin_password || "";
+  const secret = process.env.od_admin_session_secret || "";
   if (!username || !password || secret.length < 32) return null;
   return { username, password, secret };
 }

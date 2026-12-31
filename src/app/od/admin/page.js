@@ -11,7 +11,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const CALL_TIME_ZONE = process.env.BOOKING_TIME_ZONE || "UTC";
+const CALL_TIME_ZONE = process.env.booking_time_zone || "UTC";
 
 function formatWhen(value, timeZone) {
   return new Date(value).toLocaleString("en-GB", {

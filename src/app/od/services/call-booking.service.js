@@ -31,11 +31,11 @@ function toMinutes(hhmm) {
 // Throws if a setting is missing or wrong, so the booking page never offers
 // times that were not intended.
 export function readBookingConfig(env = process.env) {
-  const timeZone = env.BOOKING_TIME_ZONE;
-  const from = env.BOOKING_AVAILABLE_FROM;
-  const until = env.BOOKING_AVAILABLE_UNTIL;
-  const slotMinutes = Number(env.BOOKING_SLOT_MINUTES);
-  const daysAhead = Number(env.BOOKING_DAYS_AHEAD);
+  const timeZone = env.booking_time_zone;
+  const from = env.booking_available_from;
+  const until = env.booking_available_until;
+  const slotMinutes = Number(env.booking_slot_minutes);
+  const daysAhead = Number(env.booking_days_ahead);
 
   const valid = isValidTimeZone(timeZone)
     && TIME_PATTERN.test(from || "")
@@ -44,7 +44,7 @@ export function readBookingConfig(env = process.env) {
     && Number.isInteger(slotMinutes) && slotMinutes >= 5 && slotMinutes <= 240
     && Number.isInteger(daysAhead) && daysAhead >= 1 && daysAhead <= 60;
   if (!valid) {
-    throw new Error("BOOKING_SETTINGS_INVALID");
+    throw new Error("booking_settings_invalid");
   }
 
   return {
@@ -98,7 +98,7 @@ function zonedTimeToUtc(year, month, day, hour, minute, timeZone) {
 }
 
 // Builds every free slot over the next days. Each day's window starts at
-// BOOKING_AVAILABLE_FROM and ends at BOOKING_AVAILABLE_UNTIL. When the end
+// booking_available_from and ends at booking_available_until. When the end
 // time is earlier than the start time (21:00 to 05:00), the window runs into
 // the next calendar day.
 export function generateSlots(config, now = new Date()) {

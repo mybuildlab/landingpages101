@@ -3,22 +3,22 @@
 ## 2026-12-31 - Add a sum check to the admin sign-in
 
 - The admin sign-in now shows a simple sum question (for example "What is 7 + 12?"). Login is refused until the answer is correct, and the password is only checked after the answer passes.
-- `GET /od/api/admin/captcha` issues a question. The answer is signed into the token with `OD_ADMIN_SESSION_SECRET`, so the browser never receives the answer in plain text. Each question expires after 5 minutes and can be used once; after any failed attempt a new question is loaded.
+- `GET /od/api/admin/captcha` issues a question. The answer is signed into the token with `od_admin_session_secret`, so the browser never receives the answer in plain text. Each question expires after 5 minutes and can be used once; after any failed attempt a new question is loaded.
 - Built in-house so no external account or key is needed. The used-question list is kept in memory, so with several server instances this should move to shared storage.
 - Verification: `npm run lint` and `npm run build` passed; a missing or wrong answer returns 400; a reused question returns 400; a correct answer with a wrong password returns 401; a correct answer with the right password returns 200.
 
 ## 2026-12-31 - Add admin page for booked calls and review requests
 
 - New page `/od/admin`: shows a sign-in form, then two tables: booked calls (`od_call_bookings`) and review requests (`od_demo_leads`, shown as "invites" in the request), newest first, up to 200 each.
-- Sign-in: `POST /od/api/admin/login` checks the username and password from `.env.local` (`OD_ADMIN_USERNAME`, `OD_ADMIN_PASSWORD`) with constant-time comparison. A signed session cookie (`od_admin_session`, HttpOnly, SameSite=Strict, 8 hours) is set. `POST /od/api/admin/logout` clears it. Login is rate-limited like the other public routes and fails closed if any admin setting is missing.
-- `OD_ADMIN_SESSION_SECRET` was generated locally and written to `.env.local`. `OD_ADMIN_PASSWORD` is a dummy value and must be changed before going live.
+- Sign-in: `POST /od/api/admin/login` checks the username and password from `.env.local` (`od_admin_username`, `od_admin_password`) with constant-time comparison. A signed session cookie (`od_admin_session`, HttpOnly, SameSite=Strict, 8 hours) is set. `POST /od/api/admin/logout` clears it. Login is rate-limited like the other public routes and fails closed if any admin setting is missing.
+- `od_admin_session_secret` was generated locally and written to `.env.local`. `od_admin_password` is a dummy value and must be changed before going live.
 - Cookie and database reads are inside a `<Suspense>` boundary (required by this Next.js config for prerendering).
 - Verification: `npm run lint` and `npm run build` passed; `/od/admin` shows the sign-in form without a cookie; a wrong password returns 401; the correct password returns 200 with the cookie; the dashboard shows both tables with the cookie; a tampered cookie returns to sign-in; logout clears the cookie.
 
 ## 2026-12-31 - Add "Book a call" page for OmniDue
 
 - New page `/od/book`: visitors pick a time zone, a day and a 20-minute slot, then enter full name and work email to confirm.
-- Availability comes from `.env.local`: `BOOKING_TIME_ZONE=Asia/Kolkata`, `BOOKING_AVAILABLE_FROM=21:00`, `BOOKING_AVAILABLE_UNTIL=05:00` (9:00 PM to 5:00 AM India time, overnight window), `BOOKING_SLOT_MINUTES=20`, `BOOKING_DAYS_AHEAD=14`. Invalid values stop bookings with a server error instead of offering wrong times.
+- Availability comes from `.env.local`: `booking_time_zone=Asia/Kolkata`, `booking_available_from=21:00`, `booking_available_until=05:00` (9:00 PM to 5:00 AM India time, overnight window), `booking_slot_minutes=20`, `booking_days_ahead=14`. Invalid values stop bookings with a server error instead of offering wrong times.
 - Slots are generated on the server, skip times less than 1 hour away and times already booked. Times are shown in the visitor's own time zone.
 - New migration `004_create_od_call_bookings.sql` (new table `od_call_bookings`, unique `slot_start`). Applied to the database (table created, rolled-back test insert succeeded); `GET /od/api/booking/slots` now returns 336 slots.
 - New API routes: `GET /od/api/booking/slots` and `POST /od/api/booking` (same-origin check, honeypot field, rate limit, 409 when a time was just taken).
