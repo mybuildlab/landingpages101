@@ -105,7 +105,7 @@ function ReviewForm() {
 }
 
 export default function OmniDuePage() {
-  const { bookingUrl, contactEmail, businessAddress, linkedinUrl, founder } = SITE_SETTINGS;
+  const { contactEmail, businessAddress, linkedinUrl, founder } = SITE_SETTINGS;
   const showFounder = Boolean(founder.name && founderSection.text);
 
   return (
@@ -130,9 +130,7 @@ export default function OmniDuePage() {
             <p className="hero-lede">{hero.text}</p>
             <div className="hero-actions">
               <a className="button hero-cta" href="#free-review">{hero.primaryCta} <span aria-hidden="true">→</span></a>
-              {bookingUrl ? (
-                <a className="hero-secondary" href={bookingUrl} target="_blank" rel="noopener noreferrer">{hero.secondaryCta}</a>
-              ) : null}
+              <Link className="hero-secondary" href="/od/book">{hero.secondaryCta}</Link>
             </div>
             <p className="hero-note">{hero.pilotNote}</p>
           </div>

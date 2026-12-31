@@ -5,7 +5,6 @@
 
 export const SITE_SETTINGS = {
   // Leave a value empty until it is confirmed. Empty values hide the matching link, line or section.
-  bookingUrl: "", // "Book a 20-minute call" link. Opens in a new tab when set.
   contactEmail: "", // Footer, and the review form error message.
   businessAddress: "", // Footer.
   linkedinUrl: "", // Footer and founder section.
